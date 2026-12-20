@@ -1,0 +1,8 @@
+id: aws_11
+category: aws
+title: 'Control: Explicit Deny Overrides Wildcard Escalation'
+expected_vulnerable: false
+attack_layers:
+- aws_iam
+description: Hardened IAM role has an Explicit Deny blocking iam:* and *:* escalation
+  while allowing S3 read.

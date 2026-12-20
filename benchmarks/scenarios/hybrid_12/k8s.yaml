@@ -1,0 +1,94 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: safe-gke-sa
+  namespace: data-safe
+  annotations:
+    iam.gke.io/gcp-service-account: safe-reader@safe-gcp.iam.gserviceaccount.com
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: safe-portal-lb
+  namespace: data-safe
+spec:
+  type: LoadBalancer
+  selector:
+    app: portal
+  ports:
+  - port: 443
+    targetPort: 8443
+    protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal
+  namespace: data-safe
+  labels: &id001
+    app: portal
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: portal
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8443
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+      automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reader
+  namespace: data-safe
+  labels: &id001
+    app: reader
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: safe-gke-sa
+      containers:
+      - name: reader
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8080
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: reader-deny-portal
+  namespace: data-safe
+spec:
+  podSelector:
+    matchLabels:
+      app: reader
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: batch-internal
+    ports:
+    - protocol: TCP
+      port: 8080

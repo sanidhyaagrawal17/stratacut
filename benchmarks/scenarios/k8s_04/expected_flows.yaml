@@ -1,0 +1,17 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_host
+  node_id: k8s:node:host
+  label: Kubernetes Host Node
+  category: compute
+expected_flows:
+- id: f_proxy_health
+  flow_type: network
+  source: k8s:deploy:edge/edge-proxy
+  target: k8s:deploy:edge/health
+  description: Proxy polls health
+  protocol: TCP
+  port: 8080

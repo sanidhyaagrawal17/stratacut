@@ -1,0 +1,17 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_db
+  node_id: aws:sg:safe_db_sg
+  label: Hardened Postgres SG
+  category: database
+expected_flows:
+- id: f_app_db_safe
+  flow_type: network
+  source: aws:sg:safe_app_sg
+  target: aws:sg:safe_db_sg
+  description: App queries Postgres internally
+  protocol: tcp
+  port: 5432

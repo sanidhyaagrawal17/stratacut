@@ -1,0 +1,23 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_gcp_prod
+  node_id: gcp:project:acme-prod
+  label: GCP Prod Project
+  category: admin
+expected_flows:
+- id: f_portal_api
+  flow_type: network
+  source: k8s:deploy:data/portal
+  target: k8s:deploy:data/api
+  description: Portal talks to API
+  protocol: TCP
+  port: 8080
+- id: f_sync_read
+  flow_type: iam
+  source: gcp:sa:sync-sa@acme-prod.iam.gserviceaccount.com
+  target: gcp:project:acme-prod
+  description: Sync reads GCS bucket
+  action: roles/storage.objectViewer

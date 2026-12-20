@@ -1,0 +1,17 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_db_sub
+  node_id: aws:subnet:db_private_sub
+  label: Database Subnet
+  category: network
+expected_flows:
+- id: f_pub_api
+  flow_type: network
+  source: external:internet
+  target: aws:sg:api_sg
+  description: Public HTTPS to API
+  protocol: tcp
+  port: 443

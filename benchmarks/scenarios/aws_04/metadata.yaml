@@ -1,0 +1,8 @@
+id: aws_04
+category: aws
+title: IAM AttachRolePolicy Self-Escalation
+expected_vulnerable: true
+attack_layers:
+- aws_iam
+description: Support automation role can attach arbitrary managed policies to any
+  role.

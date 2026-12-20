@@ -1,0 +1,8 @@
+id: aws_03
+category: aws
+title: Two-Hop STS AssumeRole Trust Chain
+expected_vulnerable: true
+attack_layers:
+- aws_iam
+description: dev_edge_role assumes staging_pivot_role which assumes prod_secrets_role
+  reaching Secrets Manager.

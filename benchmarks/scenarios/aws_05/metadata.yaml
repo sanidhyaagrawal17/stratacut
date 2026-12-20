@@ -1,0 +1,8 @@
+id: aws_05
+category: aws
+title: IAM CreatePolicyVersion Escalation
+expected_vulnerable: true
+attack_layers:
+- aws_iam
+description: Pipeline role can create new versions of IAM policies to gain unrestricted
+  access.

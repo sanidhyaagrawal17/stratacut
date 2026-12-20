@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>StrataCut — Cross-Layer Least-Privilege Verifier</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iIzBhMGEwYSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VkZWRlZCIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIgMikgc2NhbGUoMC44MzMzKSI+PHBhdGggZD0iTTEyIDJMMyA3djEwbDkgNSA5LTVWN2wtOS01eiIvPjxwYXRoIGQ9Ik0zIDEybDkgNSA5LTUiLz48cGF0aCBkPSJNMyA3bDkgNSA5LTUiLz48L2c+PC9zdmc+" />
+  <link rel="stylesheet" href="/ui/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Rail: Brand, Search, Scenarios & Custom Bundle -->
+    <aside class="sidebar" aria-label="Benchmark scenarios and controls">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
+              <path d="M3 12l9 5 9-5" />
+              <path d="M3 7l9 5 9-5" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">StrataCut</span>
+            <span class="brand-sub">Policy Verifier</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle" class="icon-btn theme-toggle" type="button" title="Toggle color scheme">
+          <span class="theme-option theme-to-light">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+          <span class="theme-option theme-to-dark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="sidebar-controls">
+        <label class="search-field" aria-label="Search scenarios">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input id="scenario-search" type="search" placeholder="Filter scenarios…" autocomplete="off" spellcheck="false" />
+          <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+        </label>
+
+        <div class="filter-bar" role="group" aria-label="Scenario category filter">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true" type="button">All</button>
+          <button class="filter-btn" data-filter="aws" aria-pressed="false" type="button">AWS</button>
+          <button class="filter-btn" data-filter="gcp" aria-pressed="false" type="button">GCP</button>
+          <button class="filter-btn" data-filter="k8s" aria-pressed="false" type="button">K8s</button>
+          <button class="filter-btn" data-filter="hybrid" aria-pressed="false" type="button">Hybrid</button>
+        </div>
+      </div>
+
+      <div class="sidebar-list-meta">
+        <span class="section-label">Corpus</span>
+        <span id="scenario-count" class="mono muted-count">—</span>
+      </div>
+
+      <div id="scenario-list" class="scenario-list" aria-label="Benchmark scenarios">
+        <div class="empty-hint">Loading scenarios…</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="open-custom-modal" class="secondary-btn full-width" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Custom IaC Bundle</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- Top KPI Strip + Primary Action -->
+      <header class="kpi-bar">
+        <div class="kpi-group">
+          <div class="kpi-item kpi-blast">
+            <span class="kpi-label">Blast Radius</span>
+            <div class="kpi-value-row">
+              <span id="kpi-blast-score" class="kpi-value mono">—</span>
+              <span id="kpi-blast-delta" class="delta-tag hidden"></span>
+            </div>
+            <div class="blast-track" aria-hidden="true">
+              <div id="kpi-blast-fill" class="blast-fill"></div>
+            </div>
+          </div>
+
+          <div class="kpi-item">
+            <span class="kpi-label">Attack Paths</span>
+            <div class="kpi-value-row">
+              <span id="kpi-attack-paths" class="kpi-value mono">—</span>
+              <span id="kpi-paths-delta" class="delta-tag hidden"></span>
+            </div>
+          </div>
+
+          <div class="kpi-item">
+            <span class="kpi-label">Crown Jewels</span>
+            <div class="kpi-value-row">
+              <span id="kpi-crown-jewels" class="kpi-value mono">—</span>
+            </div>
+          </div>
+
+          <div class="kpi-item">
+            <span class="kpi-label">Expected Flows</span>
+            <div class="kpi-value-row">
+              <span id="kpi-flows-badge" class="status-indicator neutral">No Scan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-actions">
+          <button id="synthesize-btn" class="primary-btn" type="button" disabled>
+            <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+            </svg>
+            <span id="synthesize-btn-label">Synthesize Least-Privilege Patch</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Interactive Cross-Layer SVG Graph -->
+      <section class="graph-panel" aria-label="Cross-Layer Policy Graph">
+        <div id="error-banner" class="error-banner hidden" role="alert">
+          <span id="error-banner-text" class="error-banner-text"></span>
+          <button id="error-banner-close" class="error-banner-close" type="button" aria-label="Dismiss error">×</button>
+        </div>
+
+        <div class="graph-toolbar">
+          <div class="graph-title-group">
+            <span id="scan-title" class="scan-title">Select a scenario or load a custom bundle</span>
+            <span id="scan-meta" class="scan-meta mono"></span>
+            <button id="clear-focus-btn" class="ghost-chip hidden" type="button">
+              <span id="clear-focus-label">Path focus active</span>
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+
+          <div class="graph-controls">
+            <div class="segmented" role="group" aria-label="Graph snapshot toggle">
+              <button id="view-before" class="seg-btn active" aria-pressed="true" type="button">Before</button>
+              <button id="view-after" class="seg-btn" aria-pressed="false" type="button" disabled>After Patch</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="graph-stage" class="graph-stage">
+          <svg id="policy-graph" class="policy-graph" role="img" aria-label="Policy dependency and attack path graph">
+            <defs>
+              <marker id="arrow-normal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="marker-normal" />
+              </marker>
+              <marker id="arrow-attack" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" class="marker-attack" />
+              </marker>
+              <filter id="crimson-glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <g id="graph-viewport"></g>
+          </svg>
+
+          <div id="graph-empty" class="graph-empty">
+            <div class="empty-card">
+              <div class="empty-glyph" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
+                  <path d="M3 12l9 5 9-5" />
+                  <path d="M3 7l9 5 9-5" />
+                </svg>
+              </div>
+              <p class="empty-title">Cross-Layer Policy Graph</p>
+              <p class="empty-desc">Choose a benchmark scenario from the rail or paste Terraform HCL &amp; Kubernetes YAML to trace attack paths and synthesize zero-regression least-privilege patches.</p>
+            </div>
+          </div>
+
+          <div id="inspector" class="inspector hidden" role="status" aria-live="polite"></div>
+
+          <!-- Floating Canvas Zoom Controls -->
+          <div class="canvas-controls" role="group" aria-label="Canvas zoom controls">
+            <button id="zoom-out" class="icon-btn" type="button" title="Zoom out (-)" aria-label="Zoom out">−</button>
+            <button id="zoom-reset" class="icon-btn zoom-readout mono" type="button" title="Fit graph to canvas (0)" aria-label="Reset view">Fit</button>
+            <button id="zoom-in" class="icon-btn" type="button" title="Zoom in (+)" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <div class="graph-legend">
+          <div class="legend-items">
+            <span class="legend-item"><i class="dot ep"></i>Entrypoint</span>
+            <span class="legend-item"><i class="dot k8s"></i>Kubernetes</span>
+            <span class="legend-item"><i class="dot cloud"></i>Cloud IAM / Net</span>
+            <span class="legend-item"><i class="dot cj"></i>Crown Jewel</span>
+            <span class="legend-item"><i class="line attack"></i>Attack Path</span>
+            <span class="legend-item"><i class="line normal"></i>Allowed Edge</span>
+          </div>
+          <span class="legend-hint">Scroll to zoom · Drag to pan · Click node or path to focus</span>
+        </div>
+      </section>
+
+      <!-- Draggable Resize Handle -->
+      <div id="drawer-resizer" class="drawer-resizer" role="separator" aria-orientation="horizontal" aria-label="Resize inspection drawer" tabindex="0">
+        <span class="resizer-grip" aria-hidden="true"></span>
+      </div>
+
+      <!-- Bottom Tabbed Drawer -->
+      <section class="drawer" id="drawer" aria-label="Inspection drawer">
+        <div class="drawer-header">
+          <div class="drawer-tabs" role="tablist" aria-label="Inspection views">
+            <button id="tab-btn-findings" class="tab-btn" data-tab="findings" role="tab" aria-selected="true" tabindex="0" type="button">
+              <span>Findings &amp; Attack Paths</span>
+              <span id="count-findings" class="tab-count mono">0</span>
+            </button>
+            <button id="tab-btn-diffs" class="tab-btn" data-tab="diffs" role="tab" aria-selected="false" tabindex="-1" type="button">
+              <span>Unified Diffs</span>
+              <span id="count-diffs" class="tab-count mono">0</span>
+            </button>
+            <button id="tab-btn-flows" class="tab-btn" data-tab="flows" role="tab" aria-selected="false" tabindex="-1" type="button">
+              <span>Expected Flows</span>
+              <span id="count-flows" class="tab-count mono">0</span>
+            </button>
+          </div>
+
+          <div class="drawer-meta">
+            <div id="status-toast" class="status-toast hidden" role="status" aria-live="polite"></div>
+            <button id="drawer-toggle" class="icon-btn drawer-toggle-btn" type="button" title="Collapse or expand drawer" aria-label="Toggle inspection drawer" aria-expanded="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="drawer-body">
+          <!-- Findings & Attack Paths Tab -->
+          <div id="tab-findings" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-findings">
+            <div class="tab-pane-inner split-pane">
+              <div class="pane-col">
+                <div class="pane-header">
+                  <span>Findings</span>
+                  <button id="sort-severity" class="sort-btn" type="button">Severity ↓</button>
+                </div>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Severity</th>
+                      <th scope="col">Rule</th>
+                      <th scope="col">Layer</th>
+                      <th scope="col">Resource</th>
+                      <th scope="col">Summary</th>
+                    </tr>
+                  </thead>
+                  <tbody id="findings-tbody">
+                    <tr><td colspan="5" class="empty-cell">No findings loaded.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pane-col">
+                <div class="pane-header">
+                  <span>Attack Paths</span>
+                  <span class="pane-subhint">Click a path to isolate</span>
+                </div>
+                <div id="paths-list" class="paths-list">
+                  <div class="empty-hint">No attack paths loaded.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unified Diffs Tab -->
+          <div id="tab-diffs" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-diffs" hidden="until-found">
+            <div class="tab-pane-inner">
+              <div id="diffs-container" class="diffs-container">
+                <div class="empty-hint">Run "Synthesize Least-Privilege Patch" to inspect verified unified HCL / YAML diffs.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expected Flows Tab -->
+          <div id="tab-flows" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-flows" hidden="until-found">
+            <div class="tab-pane-inner">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Status</th>
+                    <th scope="col">Flow ID</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Source → Target</th>
+                    <th scope="col">Verification / Matched Path</th>
+                  </tr>
+                </thead>
+                <tbody id="flows-tbody">
+                  <tr><td colspan="5" class="empty-cell">No expected flows loaded.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Native Modal Dialog: Custom IaC Bundle -->
+  <dialog id="custom-modal" class="modal-dialog" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <div>
+        <h1 id="modal-title">Custom IaC Bundle</h1>
+        <p class="modal-subtitle">Analyze offline Terraform HCL2, Kubernetes YAML, and expected application flows.</p>
+      </div>
+      <button id="close-custom-modal" class="icon-btn" type="button" aria-label="Close dialog">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <form id="custom-form" class="modal-body">
+      <div class="modal-tools">
+        <button id="load-sample-bundle" class="ghost-btn" type="button">Load Sample Bundle</button>
+        <label class="ghost-btn file-upload-btn">
+          <span>Import .tf / .yaml Files</span>
+          <input id="bundle-file-input" type="file" accept=".tf,.yaml,.yml" multiple class="sr-only" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Scan Name</span>
+        <input id="bundle-name" type="text" value="custom-bundle" required autofocus />
+      </label>
+
+      <label class="field">
+        <span>main.tf <em class="field-hint">AWS / GCP Terraform HCL2</em></span>
+        <textarea id="bundle-tf" class="mono" rows="5" spellcheck="false" placeholder='resource "aws_iam_policy" "app" { ... }'></textarea>
+      </label>
+
+      <label class="field">
+        <span>k8s.yaml <em class="field-hint">Deployments, RBAC, NetworkPolicy</em></span>
+        <textarea id="bundle-k8s" class="mono" rows="5" spellcheck="false" placeholder="apiVersion: apps/v1&#10;kind: Deployment"></textarea>
+      </label>
+
+      <label class="field">
+        <span>expected_flows.yaml <em class="field-hint">Entrypoints, crown jewels &amp; zero-regression flows</em></span>
+        <textarea id="bundle-flows" class="mono" rows="5" spellcheck="false" placeholder="entrypoints:&#10;  - external:internet&#10;crown_jewels:&#10;  - ...&#10;expected_flows: []"></textarea>
+      </label>
+
+      <div id="custom-modal-error" class="modal-error hidden" role="alert"></div>
+
+      <div class="modal-footer">
+        <button id="cancel-custom-modal" class="secondary-btn" type="button">Cancel</button>
+        <button id="submit-custom-modal" class="primary-btn" type="submit">Scan Bundle</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/ui/app.js"></script>
+</body>
+</html>

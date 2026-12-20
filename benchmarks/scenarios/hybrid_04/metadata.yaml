@@ -1,0 +1,11 @@
+id: hybrid_04
+category: hybrid
+title: Dual-Cloud K8s Cluster Pivot to AWS and GCP
+expected_vulnerable: true
+attack_layers:
+- k8s_net
+- cross_cloud
+- aws_iam
+- gcp_iam
+description: Unisolated cluster lets public gateway reach both AWS IRSA worker and
+  GCP WI worker.

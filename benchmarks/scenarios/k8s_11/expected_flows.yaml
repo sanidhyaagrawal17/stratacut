@@ -1,0 +1,24 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_pg
+  node_id: k8s:deploy:safe/postgres
+  label: Isolated Postgres
+  category: database
+expected_flows:
+- id: f_fe_be
+  flow_type: network
+  source: k8s:deploy:safe/frontend
+  target: k8s:deploy:safe/backend
+  description: Frontend calls backend
+  protocol: TCP
+  port: 8081
+- id: f_be_pg
+  flow_type: network
+  source: k8s:deploy:safe/backend
+  target: k8s:deploy:safe/postgres
+  description: Backend queries Postgres
+  protocol: TCP
+  port: 5432

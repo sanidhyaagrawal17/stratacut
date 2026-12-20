@@ -1,0 +1,8 @@
+id: k8s_04
+category: k8s
+title: HostNetwork Pod Escape Risk
+expected_vulnerable: true
+attack_layers:
+- k8s_workload
+description: 'LoadBalancer-exposed ingress helper uses hostNetwork: true granting
+  node network access.'

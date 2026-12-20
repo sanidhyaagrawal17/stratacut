@@ -1,0 +1,8 @@
+id: aws_07
+category: aws
+title: Public Security Group Exposing SSH Port 22
+expected_vulnerable: true
+attack_layers:
+- aws_net
+description: Admin bastion security group exposes port 22 globally alongside legitimate
+  HTTPS ingress.

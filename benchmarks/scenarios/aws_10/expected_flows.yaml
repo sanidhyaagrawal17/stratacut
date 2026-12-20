@@ -1,0 +1,16 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_star
+  node_id: aws:resource:*
+  label: All S3 & Secrets
+  category: secrets
+expected_flows:
+- id: f_reports
+  flow_type: iam
+  source: aws:iam_role:analytics_role
+  target: aws:resource:arn:aws:s3:::acme-reports/*
+  description: Read analytics reports
+  action: s3:GetObject

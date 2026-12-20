@@ -1,0 +1,17 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_db
+  node_id: aws:sg:db_sg
+  label: Production PostgreSQL SG
+  category: database
+expected_flows:
+- id: f_app_db
+  flow_type: network
+  source: aws:sg:app_sg
+  target: aws:sg:db_sg
+  description: App connects to Postgres
+  protocol: tcp
+  port: 5432

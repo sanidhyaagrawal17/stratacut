@@ -1,0 +1,10 @@
+id: hybrid_10
+category: hybrid
+title: GKE Pod with ClusterRole Secrets and GCP TokenCreator
+expected_vulnerable: true
+attack_layers:
+- k8s_rbac
+- cross_cloud
+- gcp_iam
+description: Publicly exposed pod combines K8s ClusterRole secrets read with GKE WI
+  TokenCreator pivot.

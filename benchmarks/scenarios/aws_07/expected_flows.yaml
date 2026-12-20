@@ -1,0 +1,17 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_admin_sg
+  node_id: aws:sg:admin_sg
+  label: Admin Host SG
+  category: compute
+expected_flows:
+- id: f_web_admin
+  flow_type: network
+  source: aws:sg:web_sg
+  target: aws:sg:admin_sg
+  description: Web health check to admin API
+  protocol: tcp
+  port: 8443

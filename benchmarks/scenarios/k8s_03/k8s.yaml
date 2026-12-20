@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: debug-svc
+  namespace: ops
+spec:
+  type: LoadBalancer
+  selector:
+    app: debug
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: debug-agent
+  namespace: ops
+  labels: &id001
+    app: debug
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: debug-agent
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8080
+        securityContext:
+          privileged: true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metrics
+  namespace: ops
+  labels: &id001
+    app: metrics
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: metrics
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 9090
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true

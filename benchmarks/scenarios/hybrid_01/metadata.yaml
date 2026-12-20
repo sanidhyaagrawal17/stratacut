@@ -1,0 +1,10 @@
+id: hybrid_01
+category: hybrid
+title: EKS Default-Allow Lateral Pivot to AWS IRSA Admin
+expected_vulnerable: true
+attack_layers:
+- k8s_net
+- cross_cloud
+- aws_iam
+description: 'Flagship cross-layer attack: Internet -> K8s frontend -> default-allow
+  worker -> AWS IRSA -> PassRole -> admin.'

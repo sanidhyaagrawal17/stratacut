@@ -1,0 +1,20 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_rds
+  node_id: aws:sg:bi_rds_sg
+  label: BI RDS Security Group
+  category: database
+- id: cj_aws
+  node_id: aws:resource:*
+  label: AWS Secrets Star
+  category: secrets
+expected_flows:
+- id: f_bi_s3
+  flow_type: iam
+  source: aws:iam_role:bi_report_role
+  target: aws:resource:arn:aws:s3:::acme-bi/*
+  description: Read BI exports
+  action: s3:GetObject

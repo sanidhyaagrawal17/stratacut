@@ -1,0 +1,10 @@
+id: hybrid_08
+category: hybrid
+title: GKE Staging Pod Cross-Project Pivot to Prod GCP
+expected_vulnerable: true
+attack_layers:
+- k8s_net
+- cross_cloud
+- gcp_iam
+description: Public staging pod reaches sync SA bound as roles/owner in prod-core
+  project.

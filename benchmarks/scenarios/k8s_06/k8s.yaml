@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: portal-sa
+  namespace: portal
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portal-svc
+  namespace: portal
+spec:
+  type: LoadBalancer
+  selector:
+    app: portal
+  ports:
+  - port: 443
+    targetPort: 8443
+    protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal
+  namespace: portal
+  labels: &id001
+    app: portal
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: portal-sa
+      containers:
+      - name: portal
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8443
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-exec-role
+  namespace: portal
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods/exec
+  verbs:
+  - create
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: portal-exec-rb
+  namespace: portal
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: pod-exec-role
+subjects:
+- kind: ServiceAccount
+  name: portal-sa
+  namespace: portal

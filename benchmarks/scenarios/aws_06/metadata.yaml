@@ -1,0 +1,8 @@
+id: aws_06
+category: aws
+title: Public Security Group Exposing PostgreSQL 5432
+expected_vulnerable: true
+attack_layers:
+- aws_net
+description: Database security group opens TCP 5432 to 0.0.0.0/0 instead of restricting
+  to app_sg.

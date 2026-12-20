@@ -1,0 +1,10 @@
+id: hybrid_06
+category: hybrid
+title: NodePort to GKE Workload Identity actAs Escalation
+expected_vulnerable: true
+attack_layers:
+- k8s_net
+- cross_cloud
+- gcp_iam
+description: NodePort service exposes CI helper linked to GCP SA with actAs onto editor
+  project.

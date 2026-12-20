@@ -1,0 +1,8 @@
+id: gcp_01
+category: gcp
+title: Primitive roles/owner Assigned to App Service Account
+expected_vulnerable: true
+attack_layers:
+- gcp_iam
+description: Publicly exposed frontend SA is granted roles/owner on prod-fin instead
+  of objectViewer.

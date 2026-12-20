@@ -1,0 +1,8 @@
+id: gcp_09
+category: gcp
+title: GCP Firewall Open to 0.0.0.0/0 on Redis 6379
+expected_vulnerable: true
+attack_layers:
+- gcp_net
+description: Redis cache instances accept unauthenticated connections on port 6379
+  from 0.0.0.0/0.

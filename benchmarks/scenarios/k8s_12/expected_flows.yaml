@@ -1,0 +1,17 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_secrets
+  node_id: k8s:resource:cluster/secrets
+  label: Cluster Secrets
+  category: secrets
+expected_flows:
+- id: f_web_api
+  flow_type: network
+  source: k8s:deploy:locked/quiet-web
+  target: k8s:deploy:locked/quiet-api
+  description: Web calls quiet API
+  protocol: TCP
+  port: 8080

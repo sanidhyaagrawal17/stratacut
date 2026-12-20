@@ -1,0 +1,107 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: aws-sync-sa
+  namespace: mesh
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::111122223333:role/mesh_aws_role
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: gcp-sync-sa
+  namespace: mesh
+  annotations:
+    iam.gke.io/gcp-service-account: mesh-gcp@multi-prod.iam.gserviceaccount.com
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gw-lb
+  namespace: mesh
+spec:
+  type: LoadBalancer
+  selector:
+    app: gw
+  ports:
+  - port: 443
+    targetPort: 8443
+    protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: mesh
+  labels: &id001
+    app: gw
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: gateway
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8443
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aws-sync
+  namespace: mesh
+  labels: &id001
+    app: aws-sync
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: aws-sync-sa
+      containers:
+      - name: aws-sync
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8080
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gcp-sync
+  namespace: mesh
+  labels: &id001
+    app: gcp-sync
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: gcp-sync-sa
+      containers:
+      - name: gcp-sync
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8081
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true

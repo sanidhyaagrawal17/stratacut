@@ -1,0 +1,8 @@
+id: aws_01
+category: aws
+title: Wildcard Admin Policy on Internet-Assumable Role
+expected_vulnerable: true
+attack_layers:
+- aws_iam
+description: App role trusts wildcard principal and attaches *:* admin policy while
+  needing only S3 read.

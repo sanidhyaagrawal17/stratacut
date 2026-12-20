@@ -1,0 +1,17 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_host
+  node_id: k8s:node:host
+  label: Kubernetes Host Node
+  category: compute
+expected_flows:
+- id: f_debug_metrics
+  flow_type: network
+  source: k8s:deploy:ops/debug-agent
+  target: k8s:deploy:ops/metrics
+  description: Debug reads metrics
+  protocol: TCP
+  port: 9090

@@ -1,0 +1,17 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_redis
+  node_id: gcp:tag:redis-cache
+  label: Redis Cache Tier
+  category: data
+expected_flows:
+- id: f_api_redis
+  flow_type: network
+  source: gcp:tag:api-svc
+  target: gcp:tag:redis-cache
+  description: API reads Redis cache
+  protocol: tcp
+  port: 6379

@@ -1,0 +1,106 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-lb
+  namespace: prod
+spec:
+  type: LoadBalancer
+  selector:
+    app: web
+  ports:
+  - port: 443
+    targetPort: 8443
+    protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: prod
+  labels: &id001
+    app: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: web
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8443
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: prod
+  labels: &id001
+    app: api
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: api
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8080
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vault
+  namespace: prod
+  labels: &id001
+    app: vault
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: vault
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8200
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: vault-wide-open
+  namespace: prod
+spec:
+  podSelector:
+    matchLabels:
+      app: vault
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector: {}

@@ -1,0 +1,24 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_mysql
+  node_id: aws:sg:db_sg
+  label: Shop MySQL Database
+  category: database
+expected_flows:
+- id: f_web_app
+  flow_type: network
+  source: aws:sg:web_sg
+  target: aws:sg:app_sg
+  description: Web forwards to App
+  protocol: tcp
+  port: 8080
+- id: f_app_db
+  flow_type: network
+  source: aws:sg:app_sg
+  target: aws:sg:db_sg
+  description: App queries MySQL
+  protocol: tcp
+  port: 3306

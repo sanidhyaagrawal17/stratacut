@@ -1,0 +1,8 @@
+id: k8s_02
+category: k8s
+title: Overly Broad NetworkPolicy Allowing All Pods
+expected_vulnerable: true
+attack_layers:
+- k8s_net
+description: NetworkPolicy on vault pod specifies an empty podSelector peer {}, allowing
+  every pod.

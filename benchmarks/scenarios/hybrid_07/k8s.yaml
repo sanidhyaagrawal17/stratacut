@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: deployer-sa
+  namespace: cd
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::111122223333:role/eks_deployer_role
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: docs-lb
+  namespace: cd
+spec:
+  type: LoadBalancer
+  selector:
+    app: docs
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docs
+  namespace: cd
+  labels: &id001
+    app: docs
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: docs
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8080
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployer
+  namespace: cd
+  labels: &id001
+    app: deployer
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: deployer-sa
+      containers:
+      - name: deployer
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8081
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true

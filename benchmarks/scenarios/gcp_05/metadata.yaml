@@ -1,0 +1,7 @@
+id: gcp_05
+category: gcp
+title: Public allUsers Storage Admin Binding
+expected_vulnerable: true
+attack_layers:
+- gcp_iam
+description: Project IAM binding grants roles/storage.admin directly to allUsers.

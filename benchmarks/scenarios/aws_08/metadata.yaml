@@ -1,0 +1,8 @@
+id: aws_08
+category: aws
+title: Three-Tier SG Chain with Overbroad MySQL CIDR
+expected_vulnerable: true
+attack_layers:
+- aws_net
+description: Three-tier web/app/db VPC where db_sg mistakenly allows 0.0.0.0/0 on
+  MySQL 3306.

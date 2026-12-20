@@ -1,0 +1,6 @@
+group,scenarios,vulnerable,controls,linter_tp,linter_fp,linter_tn,linter_fn,linter_multi_hop_detected,graph_tp,graph_fp,graph_tn,graph_fn,multi_hop_paths_detected,attack_paths_before,attack_paths_after,attack_paths_eliminated,mean_blast_radius_reduction_pct,expected_flow_preservation_pct,median_ms,p95_ms
+aws,12,10,2,8,0,2,2,0,10,0,2,0,24,28,0,28,100.0,100.0,76.76,126.81
+gcp,12,10,2,10,1,1,0,0,10,0,2,0,18,26,0,26,100.0,100.0,51.69,83.27
+k8s,12,10,2,10,0,2,0,0,10,0,2,0,14,14,0,14,100.0,100.0,62.05,162.38
+hybrid,12,10,2,10,2,0,0,0,9,0,2,1,55,56,4,52,85.09,100.0,127.27,318.62
+ALL,48,40,8,38,3,5,2,0,39,0,8,1,111,124,4,120,96.56,100.0,75.5,265.35

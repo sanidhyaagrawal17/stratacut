@@ -1,0 +1,9 @@
+id: k8s_09
+category: k8s
+title: Lateral Hop from Public API to Privileged Worker
+expected_vulnerable: true
+attack_layers:
+- k8s_net
+- k8s_workload
+description: Unisolated namespace lets public API reach a privileged batch worker
+  pod.

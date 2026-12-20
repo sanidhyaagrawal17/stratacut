@@ -1,0 +1,8 @@
+id: aws_12
+category: aws
+title: 'Control: Hardened Private Database Security Group'
+expected_vulnerable: false
+attack_layers:
+- aws_net
+description: Database subnet has no IGW route and db_sg allows TCP 5432 strictly from
+  app_sg.

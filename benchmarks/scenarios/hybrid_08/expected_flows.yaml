@@ -1,0 +1,16 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_prod_core
+  node_id: gcp:project:prod-core
+  label: Prod Core GCP Project
+  category: admin
+expected_flows:
+- id: f_stg_logs
+  flow_type: iam
+  source: gcp:sa:etl-stg@stg-core.iam.gserviceaccount.com
+  target: gcp:project:stg-core
+  description: ETL writes staging logs
+  action: roles/logging.logWriter

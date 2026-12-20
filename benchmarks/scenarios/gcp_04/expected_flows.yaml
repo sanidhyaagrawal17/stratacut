@@ -1,0 +1,16 @@
+entrypoints:
+- id: ep_users
+  node_id: external:public_users
+  label: Public Users
+crown_jewels:
+- id: cj_proj
+  node_id: gcp:project:acme-ci
+  label: Acme CI Project
+  category: admin
+expected_flows:
+- id: f_ci_self
+  flow_type: iam
+  source: gcp:sa:ci-runner-sa@acme-ci.iam.gserviceaccount.com
+  target: gcp:project:acme-ci
+  description: CI runner acts as itself
+  action: roles/iam.serviceAccountUser

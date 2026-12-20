@@ -1,0 +1,9 @@
+id: k8s_08
+category: k8s
+title: NodePort Admin Service with Wildcard ClusterRole
+expected_vulnerable: true
+attack_layers:
+- k8s_net
+- k8s_rbac
+description: NodePort service exposes admin dashboard whose SA holds * verbs on *
+  resources.

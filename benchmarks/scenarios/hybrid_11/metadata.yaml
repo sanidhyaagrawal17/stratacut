@@ -1,0 +1,10 @@
+id: hybrid_11
+category: hybrid
+title: 'Control: Hardened EKS with NetPol and Scoped IRSA'
+expected_vulnerable: false
+attack_layers:
+- k8s_net
+- cross_cloud
+- aws_iam
+description: Frontend cannot reach worker (isolated NetPol), and worker IRSA allows
+  only s3:GetObject on app bucket.

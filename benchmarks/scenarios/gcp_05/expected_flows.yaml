@@ -1,0 +1,16 @@
+entrypoints:
+- id: ep_users
+  node_id: external:public_users
+  label: Public Internet Users
+crown_jewels:
+- id: cj_media
+  node_id: gcp:project:acme-media
+  label: Media Storage Project
+  category: data
+expected_flows:
+- id: f_media_read
+  flow_type: iam
+  source: gcp:sa:media-sa@acme-media.iam.gserviceaccount.com
+  target: gcp:project:acme-media
+  description: Media SA reads images
+  action: roles/storage.objectViewer

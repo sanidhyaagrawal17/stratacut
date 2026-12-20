@@ -1,0 +1,17 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_db
+  node_id: gcp:tag:db-tier
+  label: Database Tier
+  category: database
+expected_flows:
+- id: f_web_app
+  flow_type: network
+  source: gcp:tag:web-tier
+  target: gcp:tag:app-tier
+  description: Web talks to app tier
+  protocol: tcp
+  port: 8080

@@ -1,0 +1,16 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_gcp
+  node_id: gcp:project:safe-gcp
+  label: Safe GCP Project
+  category: admin
+expected_flows:
+- id: f_safe_gcp_read
+  flow_type: iam
+  source: gcp:sa:safe-reader@safe-gcp.iam.gserviceaccount.com
+  target: gcp:project:safe-gcp
+  description: Scoped GCS read
+  action: roles/storage.objectViewer

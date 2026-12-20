@@ -1,0 +1,8 @@
+id: gcp_04
+category: gcp
+title: ServiceAccountUser actAs Privilege Pivot
+expected_vulnerable: true
+attack_layers:
+- gcp_iam
+description: ci-runner-sa has roles/iam.serviceAccountUser granting actAs onto admin
+  project resources.

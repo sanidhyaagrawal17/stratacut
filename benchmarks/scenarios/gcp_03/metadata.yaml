@@ -1,0 +1,8 @@
+id: gcp_03
+category: gcp
+title: ServiceAccountTokenCreator Pivot Chain
+expected_vulnerable: true
+attack_layers:
+- gcp_iam
+description: frontend-sa impersonates deploy-sa via TokenCreator to gain prod project
+  ownership.

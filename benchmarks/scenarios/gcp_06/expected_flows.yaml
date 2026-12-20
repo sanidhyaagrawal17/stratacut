@@ -1,0 +1,16 @@
+entrypoints:
+- id: ep_users
+  node_id: external:public_users
+  label: Public Users
+crown_jewels:
+- id: cj_prod
+  node_id: gcp:project:prod-proj
+  label: Production Project
+  category: admin
+expected_flows:
+- id: f_prod_logs
+  flow_type: iam
+  source: gcp:sa:prod-api-sa@prod-proj.iam.gserviceaccount.com
+  target: gcp:project:prod-proj
+  description: Prod API writes logs
+  action: roles/logging.logWriter

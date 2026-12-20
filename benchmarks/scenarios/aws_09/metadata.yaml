@@ -1,0 +1,8 @@
+id: aws_09
+category: aws
+title: Public IGW Route Attached to Database Subnet
+expected_vulnerable: true
+attack_layers:
+- aws_net
+description: Database subnet is associated with the public route table pointing 0.0.0.0/0
+  to igw-prod.

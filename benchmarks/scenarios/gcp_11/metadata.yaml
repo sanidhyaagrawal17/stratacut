@@ -1,0 +1,8 @@
+id: gcp_11
+category: gcp
+title: 'Control: Priority DENY Overrides Broad ALLOW'
+expected_vulnerable: false
+attack_layers:
+- gcp_net
+description: Priority 100 DENY blocks 0.0.0.0/0 on TCP 5432, overriding lower-priority
+  1000 ALLOW.

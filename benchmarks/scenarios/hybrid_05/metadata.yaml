@@ -1,0 +1,10 @@
+id: hybrid_05
+category: hybrid
+title: Permissive NetPol Exposing IRSA AttachRolePolicy
+expected_vulnerable: true
+attack_layers:
+- k8s_net
+- cross_cloud
+- aws_iam
+description: Empty podSelector NetworkPolicy lets public ingress reach billing SA
+  with AttachRolePolicy.

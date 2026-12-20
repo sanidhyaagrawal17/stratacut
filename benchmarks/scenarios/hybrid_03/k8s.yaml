@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: orders-sa
+  namespace: orders
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::111122223333:role/orders_eks_role
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-lb
+  namespace: orders
+spec:
+  type: LoadBalancer
+  selector:
+    app: orders
+  ports:
+  - port: 443
+    targetPort: 8443
+    protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  namespace: orders
+  labels: &id001
+    app: orders
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: orders-sa
+      containers:
+      - name: orders-api
+        image: ghcr.io/stratacut/app:1.0
+        ports:
+        - containerPort: 8443
+        securityContext:
+          privileged: false
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true

@@ -1,0 +1,7 @@
+id: gcp_07
+category: gcp
+title: GCP Firewall Open to 0.0.0.0/0 on PostgreSQL 5432
+expected_vulnerable: true
+attack_layers:
+- gcp_net
+description: Cloud SQL proxy tag accepts TCP 5432 from the public internet.

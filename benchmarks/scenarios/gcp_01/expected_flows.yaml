@@ -1,0 +1,16 @@
+entrypoints:
+- id: ep_users
+  node_id: external:public_users
+  label: All Public Users
+crown_jewels:
+- id: cj_proj
+  node_id: gcp:project:prod-fin
+  label: Prod Finance Project
+  category: admin
+expected_flows:
+- id: f_obj_view
+  flow_type: iam
+  source: gcp:sa:frontend-sa@prod-fin.iam.gserviceaccount.com
+  target: gcp:project:prod-fin
+  description: Read static objects
+  action: roles/storage.objectViewer

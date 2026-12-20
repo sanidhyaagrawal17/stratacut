@@ -1,0 +1,26 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_aws
+  node_id: aws:resource:*
+  label: AWS Full Admin
+  category: admin
+- id: cj_gcp
+  node_id: gcp:project:multi-prod
+  label: GCP Multi-Prod
+  category: admin
+expected_flows:
+- id: f_aws_cfg
+  flow_type: iam
+  source: aws:iam_role:mesh_aws_role
+  target: aws:resource:arn:aws:s3:::mesh-config/*
+  description: Read AWS mesh config
+  action: s3:GetObject
+- id: f_gcp_obj
+  flow_type: iam
+  source: gcp:sa:mesh-gcp@multi-prod.iam.gserviceaccount.com
+  target: gcp:project:multi-prod
+  description: Read GCP bucket
+  action: roles/storage.objectViewer

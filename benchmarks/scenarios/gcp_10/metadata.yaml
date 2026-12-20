@@ -1,0 +1,8 @@
+id: gcp_10
+category: gcp
+title: GCP Tag-to-Tag Lateral Movement to Database
+expected_vulnerable: true
+attack_layers:
+- gcp_net
+description: Public web-tier reaches internal-app and unrestricted internal-app reaches
+  db-tier on all ports.

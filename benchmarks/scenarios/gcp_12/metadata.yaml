@@ -1,0 +1,8 @@
+id: gcp_12
+category: gcp
+title: 'Control: Hardened Least-Privilege GCP IAM'
+expected_vulnerable: false
+attack_layers:
+- gcp_iam
+description: Service accounts hold only scoped objectViewer and logWriter roles with
+  zero public bindings.

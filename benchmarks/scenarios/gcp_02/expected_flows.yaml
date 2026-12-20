@@ -1,0 +1,16 @@
+entrypoints:
+- id: ep_users
+  node_id: external:public_users
+  label: Authenticated Public
+crown_jewels:
+- id: cj_proj
+  node_id: gcp:project:acme-billing
+  label: Billing Project
+  category: admin
+expected_flows:
+- id: f_log_write
+  flow_type: iam
+  source: gcp:sa:billing-sa@acme-billing.iam.gserviceaccount.com
+  target: gcp:project:acme-billing
+  description: Billing emits logs
+  action: roles/logging.logWriter

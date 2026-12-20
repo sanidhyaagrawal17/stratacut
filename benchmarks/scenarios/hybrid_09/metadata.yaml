@@ -1,0 +1,11 @@
+id: hybrid_09
+category: hybrid
+title: EKS Workload Plus Public RDS Security Group
+expected_vulnerable: true
+attack_layers:
+- k8s_net
+- aws_net
+- cross_cloud
+- aws_iam
+description: Combined K8s-to-IRSA path and public 0.0.0.0/0 TCP 5432 on backing RDS
+  SG.

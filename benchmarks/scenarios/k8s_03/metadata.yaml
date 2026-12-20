@@ -1,0 +1,8 @@
+id: k8s_03
+category: k8s
+title: Privileged Container Host Escape
+expected_vulnerable: true
+attack_layers:
+- k8s_workload
+description: 'Public-facing debug pod runs with privileged: true exposing the host
+  node.'

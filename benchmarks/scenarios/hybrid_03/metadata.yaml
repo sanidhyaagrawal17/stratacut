@@ -1,0 +1,10 @@
+id: hybrid_03
+category: hybrid
+title: Direct EKS IRSA Pod to Two-Hop AWS SecretsManager
+expected_vulnerable: true
+attack_layers:
+- k8s_workload
+- cross_cloud
+- aws_iam
+description: LoadBalancer pod directly mounts IRSA SA able to assume prod_db_role
+  reading SecretsManager.

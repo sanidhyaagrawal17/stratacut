@@ -1,0 +1,17 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_worker
+  node_id: gcp:tag:worker-node
+  label: Worker Fleet
+  category: compute
+expected_flows:
+- id: f_bastion_ssh
+  flow_type: network
+  source: gcp:tag:bastion
+  target: gcp:tag:worker-node
+  description: Bastion SSH to workers
+  protocol: tcp
+  port: 22

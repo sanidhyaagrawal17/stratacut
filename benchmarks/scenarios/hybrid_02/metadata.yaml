@@ -1,0 +1,10 @@
+id: hybrid_02
+category: hybrid
+title: GKE Workload Identity Lateral Pivot to GCP Owner
+expected_vulnerable: true
+attack_layers:
+- k8s_net
+- cross_cloud
+- gcp_iam
+description: 'Flagship GKE attack: Internet -> K8s frontend -> worker -> Workload
+  Identity -> TokenCreator -> GCP prod owner.'

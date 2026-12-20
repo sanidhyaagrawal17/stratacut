@@ -1,0 +1,16 @@
+entrypoints:
+- id: ep_users
+  node_id: external:public_users
+  label: Public Users
+crown_jewels:
+- id: cj_proj
+  node_id: gcp:project:safe-proj
+  label: Safe Project
+  category: admin
+expected_flows:
+- id: f_safe_read
+  flow_type: iam
+  source: gcp:sa:reader-sa@safe-proj.iam.gserviceaccount.com
+  target: gcp:project:safe-proj
+  description: Read scoped objects
+  action: roles/storage.objectViewer

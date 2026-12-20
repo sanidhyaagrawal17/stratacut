@@ -1,0 +1,8 @@
+id: aws_10
+category: aws
+title: Overbroad SecretsManager and S3 Wildcard Access
+expected_vulnerable: true
+attack_layers:
+- aws_iam
+description: Analytics role grants s3:* and secretsmanager:* on * while needing only
+  read on reports bucket.

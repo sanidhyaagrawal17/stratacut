@@ -1,0 +1,16 @@
+entrypoints:
+- id: ep_users
+  node_id: external:public_users
+  label: Public Users
+crown_jewels:
+- id: cj_proj
+  node_id: gcp:project:acme-prod
+  label: Acme Prod Project
+  category: admin
+expected_flows:
+- id: f_fe_read
+  flow_type: iam
+  source: gcp:sa:frontend-sa@acme-prod.iam.gserviceaccount.com
+  target: gcp:project:acme-prod
+  description: Frontend reads public assets
+  action: roles/storage.objectViewer

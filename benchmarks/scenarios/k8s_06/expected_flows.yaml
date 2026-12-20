@@ -1,0 +1,15 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_exec
+  node_id: k8s:resource:portal/pods/exec
+  label: Pod Exec API
+  category: compute
+expected_flows:
+- id: f_portal_sa
+  flow_type: k8s_rbac
+  source: k8s:deploy:portal/portal
+  target: k8s:sa:portal/portal-sa
+  description: Portal uses own SA

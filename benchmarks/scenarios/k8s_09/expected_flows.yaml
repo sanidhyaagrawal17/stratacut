@@ -1,0 +1,17 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_host
+  node_id: k8s:node:host
+  label: Kubernetes Host Node
+  category: compute
+expected_flows:
+- id: f_api_cache
+  flow_type: network
+  source: k8s:deploy:compute/public-api
+  target: k8s:deploy:compute/cache
+  description: API reads Redis cache
+  protocol: TCP
+  port: 6379

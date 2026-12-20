@@ -1,0 +1,15 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_all
+  node_id: k8s:resource:cluster/*
+  label: Full Cluster Admin
+  category: admin
+expected_flows:
+- id: f_dash_sa
+  flow_type: k8s_rbac
+  source: k8s:deploy:kube-ops/admin-dash
+  target: k8s:sa:kube-ops/admin-dash-sa
+  description: Dashboard mounts SA

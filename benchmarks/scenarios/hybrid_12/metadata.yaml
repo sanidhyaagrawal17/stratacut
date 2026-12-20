@@ -1,0 +1,10 @@
+id: hybrid_12
+category: hybrid
+title: 'Control: Hardened GKE Workload Identity Least Privilege'
+expected_vulnerable: false
+attack_layers:
+- k8s_net
+- cross_cloud
+- gcp_iam
+description: Workload Identity SA holds only storage.objectViewer and portal isolates
+  worker via NetworkPolicy.

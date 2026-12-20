@@ -1,0 +1,9 @@
+id: hybrid_07
+category: hybrid
+title: EKS Default-Allow to CreatePolicyVersion Escalation
+expected_vulnerable: true
+attack_layers:
+- k8s_net
+- cross_cloud
+- aws_iam
+description: Frontend pivots to deployer pod whose IRSA role has iam:CreatePolicyVersion.

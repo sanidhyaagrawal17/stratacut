@@ -1,0 +1,7 @@
+id: gcp_06
+category: gcp
+title: Cross-Project Dev to Prod Admin Binding
+expected_vulnerable: true
+attack_layers:
+- gcp_iam
+description: Low-trust dev-proj SA is bound as roles/editor on prod-proj.

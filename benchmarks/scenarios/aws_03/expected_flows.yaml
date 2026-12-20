@@ -1,0 +1,16 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_secret
+  node_id: aws:resource:arn:aws:secretsmanager:us-east-1:111122223333:secret:prod-db-*
+  label: Prod DB Secrets
+  category: secrets
+expected_flows:
+- id: f_dev_logs
+  flow_type: iam
+  source: aws:iam_role:dev_edge_role
+  target: aws:resource:arn:aws:logs:us-east-1:111122223333:log-group:/dev/*
+  description: Dev edge emits CloudWatch logs
+  action: logs:PutLogEvents

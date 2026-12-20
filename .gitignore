@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+*.db
+*.sqlite3
+.env
+dist/
+build/
+paper/*.pdf
+PROJECT_STATE.md
+PROGRESS.md

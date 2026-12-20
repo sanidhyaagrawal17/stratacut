@@ -1,0 +1,15 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_roles
+  node_id: k8s:resource:cluster/roles
+  label: RBAC Role Control
+  category: admin
+expected_flows:
+- id: f_auto_sa
+  flow_type: k8s_rbac
+  source: k8s:deploy:ci/automation
+  target: k8s:sa:ci/auto-sa
+  description: Automation mounts own SA

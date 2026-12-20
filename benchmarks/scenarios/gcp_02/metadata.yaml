@@ -1,0 +1,7 @@
+id: gcp_02
+category: gcp
+title: Primitive roles/editor on Billing Worker SA
+expected_vulnerable: true
+attack_layers:
+- gcp_iam
+description: Billing SA holds roles/editor while allAuthenticatedUsers can mint tokens.

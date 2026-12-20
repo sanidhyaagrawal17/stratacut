@@ -1,0 +1,17 @@
+entrypoints:
+- id: ep_inet
+  node_id: external:internet
+  label: Public Internet
+crown_jewels:
+- id: cj_vault
+  node_id: k8s:deploy:prod/vault
+  label: Vault Secrets Pod
+  category: secrets
+expected_flows:
+- id: f_web_api
+  flow_type: network
+  source: k8s:deploy:prod/web
+  target: k8s:deploy:prod/api
+  description: Web talks to API
+  protocol: TCP
+  port: 8080
