@@ -122,3 +122,16 @@ python benchmarks/run_benchmark.py
 # Dogfood self-scan on deploy/k8s/*.yaml
 pytest tests/test_self_scan.py -q
 ```
+
+## Quick Verification Output
+
+Summary from `benchmarks/results/ablation_summary.csv` across all 48 synthetic scenarios:
+
+| Group | Scenarios | Graph TP / Vuln | Graph FP / Ctrl | Multi-Hop Paths | Paths (Before → After) | Mean Blast-Radius Reduction | Expected Flows Preserved | Median / p95 Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `aws` | 12 | 10 / 10 | 0 / 2 | 24 | 28 → 0 | 100.0% | 100.0% | 76.76 ms / 126.81 ms |
+| `gcp` | 12 | 10 / 10 | 0 / 2 | 18 | 26 → 0 | 100.0% | 100.0% | 51.69 ms / 83.27 ms |
+| `k8s` | 12 | 10 / 10 | 0 / 2 | 14 | 14 → 0 | 100.0% | 100.0% | 62.05 ms / 162.38 ms |
+| `hybrid` | 12 | 9 / 10 | 0 / 2 | 55 | 56 → 4 | 85.09% | 100.0% | 127.27 ms / 318.62 ms |
+| **ALL** | **48** | **39 / 40** | **0 / 8** | **111** | **124 → 4** | **96.56%** | **100.0%** | **75.5 ms / 265.35 ms** |
+
